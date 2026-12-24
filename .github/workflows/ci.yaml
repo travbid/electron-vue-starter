@@ -19,12 +19,17 @@ jobs:
       with:
         token: ${{ secrets.CITOKEN_SECRET }}
         submodules: true
-    - name: Build
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 24
+        cache: npm
+    - name: Build, test, and package
       run: |
         node --version
         npm --version
-        npm install
+        npm ci
         npm run build
+        xvfb-run --auto-servernum npm run test:e2e
         npm run pkg
 
   build-windows:
@@ -34,14 +39,19 @@ jobs:
       with:
         token: ${{ secrets.CITOKEN_SECRET }}
         submodules: true
-    - name: Build
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 24
+        cache: npm
+    - name: Build, test, and package
       run: |
         rustc --version || echo "no rustc"
         rustup --version
         node --version
         npm --version
-        npm install
+        npm ci
         npm run build
+        npm run test:e2e
         npm run pkg
 
   lint:
@@ -51,7 +61,27 @@ jobs:
       with:
         token: ${{ secrets.CITOKEN_SECRET }}
         submodules: true
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 24
+        cache: npm
     - name: Lint
       run: |
-        npm install
+        npm ci --ignore-scripts
         npm run lint
+
+  test-unit:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        token: ${{ secrets.CITOKEN_SECRET }}
+        submodules: true
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 24
+        cache: npm
+    - name: Unit tests
+      run: |
+        npm ci --ignore-scripts
+        npm run test:unit
