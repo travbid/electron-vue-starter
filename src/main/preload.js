@@ -1,6 +1,6 @@
 // https://github.com/electron/electron/issues/9920#issuecomment-575839738
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const { contextBridge, ipcRenderer } = require("electron");
 
 // Expose protected methods that allow the renderer process to use
