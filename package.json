@@ -123,7 +123,15 @@
 		"webpack": "^5.91.0",
 		"webpack-cli": "^7.3.4"
 	},
+	"//": {
+		"allowScripts": {
+			"core-js": "Its postinstall script only prints a funding banner.",
+			"electron-winstaller": "This project builds appx and portable Windows targets rather than Squirrel.Windows installers."
+		}
+	},
 	"allowScripts": {
-		"electron@45.8.2": true
+		"electron@45.8.2": true,
+		"core-js": false,
+		"electron-winstaller": false
 	}
 }
