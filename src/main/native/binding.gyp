@@ -8,10 +8,10 @@
 			# "library_dirs": ["../../src"],
 			# "ldflags": ["-Wl,-rpath,../src"]
 		},
-		"cflags_cc": ["-std=c++17", "-O3", "-fno-rtti", "-fno-exceptions"],
+		"cflags_cc": ["-std=c++20", "-O3", "-fno-rtti", "-fno-exceptions"],
 		"msvs_settings": {
 			"VCCLCompilerTool": {
-				"AdditionalOptions": ["/std:c++17", "/permissive-"],
+				"AdditionalOptions": ["/std:c++20", "/permissive-"],
 				"Optimization": "3",
 				"RuntimeTypeInfo": "false", # /GR-
 				"WarningLevel": "4",
