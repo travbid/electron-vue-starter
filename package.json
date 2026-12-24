@@ -75,7 +75,7 @@
 		"core-js": "^3.37.1",
 		"electron-devtools-installer": "^4.0.0",
 		"electron-log": "^5.1.4",
-		"electron-updater": "^6.1.8",
+		"electron-updater": "^6.8.11",
 		"vue": "^3.4.27",
 		"vue-router": "^5.7.7",
 		"vuex": "^4.1.0"
