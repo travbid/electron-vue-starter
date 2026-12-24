@@ -2,13 +2,15 @@
 
 import eslint from "@eslint/js";
 import tseslint from "typescript-eslint";
+import pluginVue from "eslint-plugin-vue";
 
 export default tseslint.config(
-  {
+	{
 		ignores: ["dist/**", "src/dist/**"],
 	},
 	eslint.configs.recommended,
 	...tseslint.configs.recommended,
+	...pluginVue.configs["flat/essential"],
 	{
 		languageOptions: {
 			ecmaVersion: 2020,
@@ -24,7 +26,7 @@ export default tseslint.config(
 			"@typescript-eslint/ban-ts-comment": ["off"],
 			"@typescript-eslint/naming-convention": ["warn"],
 			"@typescript-eslint/no-explicit-any": ["off"],
-			"@typescript-eslint/no-unused-vars": ["warn"],
+			"@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
 			"array-bracket-spacing": ["warn", "never"],
 			"block-spacing": ["warn", "always"],
 			"brace-style": ["warn", "1tbs", { "allowSingleLine": true }],
@@ -49,4 +51,26 @@ export default tseslint.config(
 			"space-before-blocks": ["warn", "always"],
 			"space-before-function-paren": ["warn", "never"],
 		},
-	});
+	},
+	{
+		files: ["**/*.vue"],
+		languageOptions: {
+			parserOptions: {
+				parser: tseslint.parser,
+			},
+		},
+		rules: {
+			"max-len": "off",
+			"vue/max-len": ["warn", {
+				code: 100,
+				template: Number.MAX_SAFE_INTEGER,
+			}],
+		},
+	},
+	{
+		files: ["src/renderer/views/**/*.vue"],
+		rules: {
+			"vue/multi-word-component-names": "off",
+		},
+	},
+);

@@ -1,37 +1,33 @@
 <template>
   <div class="about">
     <h1>This is an about page</h1>
-    <input v-model="a" /> + <input v-model="b" /> = <span>{{ans}}</span>
-    <div>{{errMsg}}</div>
+    <input v-model="a" /> + <input v-model="b" /> = <span>{{ ans }}</span>
+    <div>{{ errMsg }}</div>
   </div>
 </template>
 
-<script lang="ts">
-import {defineComponent} from "vue";
+<script setup lang="ts">
+import { ref, watch } from "vue";
 import Proc from "@/api/proc";
 
-export default defineComponent({
-	data() {
-		return {
-			a: "0",
-			b: "0",
-			ans: 0,
-			errMsg: "",
+const a = ref("0");
+const b = ref("0");
+const ans = ref<number | null>(0);
+const errMsg = ref("");
+
+watch(a, (val) => {
+	errMsg.value = "";
+	const na = parseInt(val);
+	const nb = parseInt(b.value);
+	Proc.call(na, nb).then((res: number | null) => {
+		if (res === null) {
+			errMsg.value = "(The left side uses Native Modules, so won't work in dev mode)";
 		}
-	},
-	watch: {
-		a(val: string, oldVal: string) {
-			this.errMsg = "";
-			const na = parseInt(val);
-			const nb = parseInt(this.b);
-			Proc.call(na, nb).then((res: any) => {
-				if (res === null) { this.errMsg = "(The left side uses Native Modules, so won't work in dev mode)"; }
-				this.ans = res;
-			}).catch((reason: any) => console.log("adder catch:", reason));
-		},
-		b(val: string, oldVal: string) {
-			this.ans = parseInt(this.a) + parseInt(val);
-		}
-	}
-})
+		ans.value = res;
+	}).catch((reason: unknown) => console.log("adder catch:", reason));
+});
+
+watch(b, (val) => {
+	ans.value = parseInt(a.value) + parseInt(val);
+});
 </script>

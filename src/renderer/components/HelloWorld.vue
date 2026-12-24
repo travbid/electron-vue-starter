@@ -35,15 +35,10 @@
   </div>
 </template>
 
-<script lang="ts">
-
-export default {
-  props: {
-    msg: {
-      type: String
-    }
-  }
-}
+<script setup lang="ts">
+defineProps<{
+	msg?: string;
+}>();
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
