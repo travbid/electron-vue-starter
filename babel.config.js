@@ -6,6 +6,5 @@ module.exports = {
 			}
 		}],
 		"@babel/preset-typescript",
-		"@vue/cli-plugin-babel/preset"
-	]
-}
+	],
+};
