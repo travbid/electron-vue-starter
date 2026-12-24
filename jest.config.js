@@ -10,6 +10,6 @@ module.exports = {
 	},
 	transform: {
 		"^.+\\.vue$": "@vue/vue3-jest",
-		"^.+\\.tsx?$": "ts-jest",
+		"^.+\\.tsx?$": ["ts-jest", { tsconfig: { esModuleInterop: true } }],
 	},
 };
