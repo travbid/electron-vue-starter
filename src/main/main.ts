@@ -36,17 +36,17 @@ if (!isProd || process.env.DEBUG_PROD === "true") {
 	electronDebug({ showDevTools: true });
 }
 
-async function installExtensions(): Promise<void | void[]> {
+async function installExtensions(): Promise<void> {
 	console.log("installExtensions()");
 	const forceDownload = !!process.env.UPGRADE_EXTENSIONS;
 	const extensions = [VUEJS_DEVTOOLS];
 
-	return Promise.all(
+	await Promise.all(
 		extensions.map(ext => {
 			console.log("electronDevtoolsInstaller:", ext);
-			electronDevtoolsInstaller(ext, forceDownload);
+			return electronDevtoolsInstaller(ext, { forceDownload });
 		}),
-	).catch(console.log);
+	).catch(console.error);
 }
 
 async function createWindow(): Promise<void> {
