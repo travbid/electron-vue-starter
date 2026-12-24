@@ -1,0 +1,15 @@
+module.exports = {
+	testEnvironment: "jsdom",
+	testEnvironmentOptions: {
+		customExportConditions: ["node", "node-addons"],
+	},
+	testMatch: ["<rootDir>/tests/unit/**/*.spec.[jt]s"],
+	moduleFileExtensions: ["vue", "ts", "tsx", "js", "jsx", "json"],
+	moduleNameMapper: {
+		"^@/(.*)$": "<rootDir>/src/renderer/$1",
+	},
+	transform: {
+		"^.+\\.vue$": "@vue/vue3-jest",
+		"^.+\\.tsx?$": "ts-jest",
+	},
+};
