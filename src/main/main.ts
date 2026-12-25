@@ -9,8 +9,7 @@ import sourceMapSupport from "source-map-support";
 import electronDebug from "electron-debug";
 import electronDevtoolsInstaller, { VUEJS_DEVTOOLS } from "electron-devtools-installer";
 
-// eslint-disable-next-line
-const adder = require("./native/build/Release/adder.node");
+import * as adder from "./native/build/Release/adder.node";
 
 // app.allowRendererProcessReuse = true;
 
@@ -56,7 +55,6 @@ async function createWindow(): Promise<void> {
 		callback({
 			responseHeaders: isProd ? {
 				...details.responseHeaders,
-				// eslint-disable-next-line @typescript-eslint/naming-convention
 				"Content-Security-Policy": ["default-src 'self';img-src 'self' data:"],
 			} : details.responseHeaders,
 		});

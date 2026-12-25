@@ -29,7 +29,34 @@ export default defineConfig([
 		},
 		rules: {
 			"@typescript-eslint/ban-ts-comment": ["off"],
-			"@typescript-eslint/naming-convention": ["warn"],
+			"@typescript-eslint/naming-convention": [
+				"warn",
+				{
+					selector: "default",
+					format: ["camelCase"],
+					leadingUnderscore: "allow",
+					trailingUnderscore: "allow",
+				},
+				{
+					selector: "import",
+					format: ["camelCase", "PascalCase"],
+				},
+				{
+					selector: "variable",
+					format: ["camelCase", "UPPER_CASE"],
+					leadingUnderscore: "allow",
+					trailingUnderscore: "allow",
+				},
+				{
+					selector: "typeLike",
+					format: ["PascalCase"],
+				},
+				{
+					selector: "objectLiteralProperty",
+					modifiers: ["requiresQuotes"],
+					format: null,
+				},
+			],
 			"@typescript-eslint/no-explicit-any": ["off"],
 			"@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
 			"array-bracket-spacing": ["warn", "never"],
@@ -79,7 +106,7 @@ export default defineConfig([
 		},
 	},
 	{
-		files: ["*.config.{js,mjs,cjs,ts}", "configs/**/*.{js,ts}"],
+		files: ["*.config.ts", "configs/**/*.{js,ts}"],
 		rules: {
 			"@typescript-eslint/naming-convention": "off",
 		},
