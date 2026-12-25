@@ -24,7 +24,6 @@ const config: webpack.Configuration = {
 	},
 	resolve: {
 		alias: {
-			// eslint-disable-next-line @typescript-eslint/naming-convention
 			"@": path.join(__dirname, "../src/renderer"),
 			"vue$": "vue/dist/vue.runtime.esm-bundler.js",
 		},
@@ -83,11 +82,9 @@ const config: webpack.Configuration = {
 	plugins: [
 		new VueLoaderPlugin(),
 		new webpack.DefinePlugin({
-			/* eslint-disable @typescript-eslint/naming-convention */
 			__VUE_OPTIONS_API__: JSON.stringify(true),
 			__VUE_PROD_DEVTOOLS__: JSON.stringify(false),
 			__VUE_PROD_HYDRATION_MISMATCH_DETAILS__: JSON.stringify(false),
-			/* eslint-enable @typescript-eslint/naming-convention */
 		}),
 		new HtmlWebpackPlugin({
 			title: "ElectronVueStarter",
