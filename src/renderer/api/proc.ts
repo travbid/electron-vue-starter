@@ -1,12 +1,19 @@
+import type { ElectronApi } from "../../main/preload";
+
+declare global {
+	interface Window {
+		api?: ElectronApi;
+	}
+}
 
 class Proc {
-	api = (window as any).api;
+	api = window.api;
 
-	call = (...args: any[]): Promise<any> => {
-		if (process.env.NODE_ENV === "production") {
+	call = (...args: unknown[]): Promise<number | null> => {
+		if (this.api != null) {
 			return this.api.invoke("adder", ...args);
 		} else {
-			return Promise.resolve<any>(null);
+			return Promise.resolve(null);
 		}
 	};
 }

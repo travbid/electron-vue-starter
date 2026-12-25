@@ -21,7 +21,7 @@ watch(a, (val) => {
 	const nb = parseInt(b.value);
 	Proc.call(na, nb).then((res: number | null) => {
 		if (res === null) {
-			errMsg.value = "(The left side uses Native Modules, so won't work in dev mode)";
+			errMsg.value = "(The left side uses Native Modules, so won't work in renderer-only mode)";
 		}
 		ans.value = res;
 	}).catch((reason: unknown) => console.log("adder catch:", reason));
