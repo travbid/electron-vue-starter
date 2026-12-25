@@ -4,7 +4,7 @@
 	"description": "A template project combining Electron, Vue, Typescript, and Node Native Add-Ons",
 	"private": true,
 	"license": "MIT",
-	"homepage": "https://github.com/electron/electron",
+	"homepage": "https://github.com/travbid/electron-vue-starter",
 	"main": "app/main.js",
 	"scripts": {
 		"serve": "webpack serve --config ./configs/webpack.renderer.ts --color",
@@ -113,7 +113,7 @@
 		"ts-node": "^10.9.2",
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.77.0",
-		"vue-loader": "17.4.2",
+		"vue-loader": "^17.4.2",
 		"webpack": "^5.91.0",
 		"webpack-cli": "^7.3.4",
 		"webpack-dev-server": "^6.4.1"
