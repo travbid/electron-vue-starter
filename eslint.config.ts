@@ -106,7 +106,7 @@ export default defineConfig([
 		},
 	},
 	{
-		files: ["*.config.ts", "configs/**/*.{js,ts}"],
+		files: ["*.config.ts", "configs/**/*.{js,ts,mts}"],
 		rules: {
 			"@typescript-eslint/naming-convention": "off",
 		},

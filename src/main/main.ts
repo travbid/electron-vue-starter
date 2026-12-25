@@ -68,19 +68,12 @@ async function createWindow(): Promise<void> {
 		// show: false,
 		width: 1280,
 		height: 720,
-		webPreferences: !isProd || process.env.E2E_BUILD === "true"
-			? {
-				contextIsolation: true,
-				// enableRemoteModule: false,
-				nodeIntegration: true,
-				preload: path.join(__dirname, "preload.js"),
-			} : {
-				contextIsolation: true,
-				devTools: true,
-				// enableRemoteModule: false,
-				nodeIntegration: false,
-				preload: path.join(__dirname, "preload.js"),
-			},
+		webPreferences: {
+			contextIsolation: true,
+			devTools: true,
+			nodeIntegration: false,
+			preload: path.join(__dirname, "preload.js"),
+		},
 	});
 
 	if (!isProd) {

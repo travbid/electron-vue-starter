@@ -6,7 +6,7 @@ import HtmlWebpackPlugin from "html-webpack-plugin";
 import MiniCssExtractPlugin from "mini-css-extract-plugin";
 import { VueLoaderPlugin } from "vue-loader";
 
-import { commonConfig, isProd } from "./webpack.common.ts";
+import { commonConfig, isProd } from "./webpack.common.mts";
 
 const styleLoader = isProd ? MiniCssExtractPlugin.loader : "style-loader";
 
