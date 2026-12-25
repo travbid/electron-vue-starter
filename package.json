@@ -16,7 +16,7 @@
 		"test:unit": "jest",
 		"test:e2e": "playwright test",
 		"lint": "eslint .",
-		"typecheck": "tsc --noEmit",
+		"typecheck": "tsc --noEmit && tsc --noEmit --project configs/tsconfig.json",
 		"rebuild": "electron-rebuild -m ./src/main/native",
 		"postinstall": "electron-builder install-app-deps && npm run rebuild"
 	},
