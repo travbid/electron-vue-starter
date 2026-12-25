@@ -9,7 +9,7 @@ module.exports = {
 		"^@/(.*)$": "<rootDir>/src/renderer/$1",
 	},
 	transform: {
-		"^.+\\.vue$": "@vue/vue3-jest",
+		"^.+\\.vue$": "<rootDir>/configs/jest-vue-transformer.js",
 		"^.+\\.tsx?$": ["ts-jest", { tsconfig: { esModuleInterop: true } }],
 	},
 };

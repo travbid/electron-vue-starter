@@ -1,21 +1,21 @@
 import path from "path";
 
 import webpack from "webpack";
-import "webpack-dev-server";
+import type { Configuration as DevServerConfiguration } from "webpack-dev-server";
 import HtmlWebpackPlugin from "html-webpack-plugin";
 import MiniCssExtractPlugin from "mini-css-extract-plugin";
 import { VueLoaderPlugin } from "vue-loader";
 
-import { babelRule, commonConfig, isProd } from "./webpack.common";
+import { commonConfig, isProd } from "./webpack.common.ts";
 
 const styleLoader = isProd ? MiniCssExtractPlugin.loader : "style-loader";
 
-const config: webpack.Configuration = {
+const config: webpack.Configuration & { devServer?: DevServerConfiguration } = {
 	...commonConfig,
 	target: isProd ? "electron-renderer" : "web",
-	entry: { app: path.join(__dirname, "../src/renderer/main.ts") },
+	entry: { app: path.join(import.meta.dirname, "../src/renderer/main.ts") },
 	output: {
-		path: path.join(__dirname, "../dist"),
+		path: path.join(import.meta.dirname, "../dist"),
 		filename: isProd ? "js/[name].[contenthash:8].js" : "js/[name].js",
 		publicPath: isProd ? "./" : "/",
 		clean: {
@@ -24,7 +24,7 @@ const config: webpack.Configuration = {
 	},
 	resolve: {
 		alias: {
-			"@": path.join(__dirname, "../src/renderer"),
+			"@": path.join(import.meta.dirname, "../src/renderer"),
 			"vue$": "vue/dist/vue.runtime.esm-bundler.js",
 		},
 		extensions: [".ts", ".js", ".vue", ".json"],
@@ -47,7 +47,6 @@ const config: webpack.Configuration = {
 				},
 				exclude: /node_modules/,
 			},
-			babelRule,
 			{
 				test: /\.css$/,
 				use: [styleLoader, "css-loader"],
@@ -74,8 +73,8 @@ const config: webpack.Configuration = {
 		}),
 		new HtmlWebpackPlugin({
 			title: "ElectronVueStarter",
-			template: path.join(__dirname, "../public/index.html"),
-			favicon: path.join(__dirname, "../public/favicon.ico"),
+			template: path.join(import.meta.dirname, "../public/index.html"),
+			favicon: path.join(import.meta.dirname, "../public/favicon.ico"),
 		}),
 		...(isProd ? [new MiniCssExtractPlugin({
 			filename: "css/[name].[contenthash:8].css",
@@ -85,7 +84,7 @@ const config: webpack.Configuration = {
 		port: 8080,
 		hot: true,
 		static: {
-			directory: path.join(__dirname, "../public"),
+			directory: path.join(import.meta.dirname, "../public"),
 		},
 		historyApiFallback: true,
 	},
