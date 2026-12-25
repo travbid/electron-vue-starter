@@ -1,23 +1,15 @@
 import path from "path";
 
 import webpack from "webpack";
-import CopyWebpackPlugin from "copy-webpack-plugin";
 import TerserPlugin from "terser-webpack-plugin";
 
 console.log("NODE_ENV:", process.env.NODE_ENV);
 const isProd: boolean = process.env.NODE_ENV === "production";
 
-const config: webpack.Configuration = {
+const sharedConfig: Partial<webpack.Configuration> = {
 	mode: isProd ? "production" : "development",
-	target: "electron-main",
 	devtool: "cheap-source-map",
 	node: false,
-	entry: { main: path.join(__dirname, "../src/main/main.ts") },
-	output: {
-		path: path.join(__dirname, "../dist/app"),
-		libraryTarget: "commonjs2",
-		filename: "main.js",
-	},
 	resolve: {
 		extensions: [".js", ".json", ".node", ".ts"],
 	},
@@ -47,13 +39,29 @@ const config: webpack.Configuration = {
 			},
 		],
 	},
-	plugins: [
-		new CopyWebpackPlugin({
-			patterns: [
-				{ from: path.join(__dirname, "../src/main/preload.js"), to: "preload.js" },
-			],
-		}),
-	],
 };
 
-export default config;
+const configs: webpack.Configuration[] = [
+	{
+		...sharedConfig,
+		target: "electron-main",
+		entry: { main: path.join(__dirname, "../src/main/main.ts") },
+		output: {
+			path: path.join(__dirname, "../dist/app"),
+			libraryTarget: "commonjs2",
+			filename: "main.js",
+		},
+	},
+	{
+		...sharedConfig,
+		target: "electron-preload",
+		entry: { preload: path.join(__dirname, "../src/main/preload.ts") },
+		output: {
+			path: path.join(__dirname, "../dist/app"),
+			libraryTarget: "commonjs2",
+			filename: "preload.js",
+		},
+	},
+];
+
+export default configs;

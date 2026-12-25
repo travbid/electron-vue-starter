@@ -1,7 +1,7 @@
 import path from "path";
 import { _electron as electron, expect, test } from "@playwright/test";
 
-test("renders home page and computes sum via native addon on About page", async () => {
+test("renders home page and computes sum via native addon on About page", async() => {
 	const args = [path.join(__dirname, "../../dist/app/main.js")];
 	if (process.env.CI) {
 		args.push("--no-sandbox");

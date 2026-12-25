@@ -1,12 +1,18 @@
-/* eslint @typescript-eslint/naming-convention: 0 */
-
 import eslint from "@eslint/js";
 import tseslint from "typescript-eslint";
 import pluginVue from "eslint-plugin-vue";
 
 export default tseslint.config(
 	{
-		ignores: ["dist/**", "src/dist/**"],
+		ignores: [
+			"dist/**",
+			"src/dist/**",
+			"release/**",
+			"playwright-report/**",
+			"test-results/**",
+			"src/main/native/bin/**",
+			"src/main/native/build/**",
+		],
 	},
 	eslint.configs.recommended,
 	...tseslint.configs.recommended,
@@ -71,6 +77,12 @@ export default tseslint.config(
 		files: ["src/renderer/views/**/*.vue"],
 		rules: {
 			"vue/multi-word-component-names": "off",
+		},
+	},
+	{
+		files: ["*.config.{js,mjs,cjs,ts}", "configs/**/*.ts"],
+		rules: {
+			"@typescript-eslint/naming-convention": "off",
 		},
 	},
 );
