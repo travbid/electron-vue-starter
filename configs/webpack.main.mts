@@ -2,7 +2,7 @@ import path from "path";
 
 import webpack from "webpack";
 
-import { commonConfig } from "./webpack.common.ts";
+import { commonConfig } from "./webpack.common.mts";
 
 const mainShared: Partial<webpack.Configuration> = {
 	...commonConfig,

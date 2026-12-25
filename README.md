@@ -69,7 +69,7 @@ npm run compile-commands
 
 ## Configuration
 
-- Webpack: `configs/webpack.common.ts`, `configs/webpack.main.ts`, `configs/webpack.renderer.ts`
+- Webpack: `configs/webpack.common.mts`, `configs/webpack.main.mts`, `configs/webpack.renderer.mts`
 - Packaging: `"build"` field in `package.json` (`electron-builder`)
 - TypeScript: `tsconfig.json`
 - Linting: `eslint.config.ts`
