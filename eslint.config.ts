@@ -40,7 +40,7 @@ export default defineConfig([
 			"comma-spacing": ["warn", { "before": false, "after": true }],
 			curly: ["warn", "all"],
 			"eol-last": ["warn", "always"],
-			eqeqeq: ["warn", "always"],
+			eqeqeq: ["warn", "always", { null: "ignore" }],
 			"func-call-spacing": ["warn", "never"],
 			indent: ["warn", "tab"],
 			"keyword-spacing": ["warn"],
