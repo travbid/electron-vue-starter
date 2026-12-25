@@ -4,15 +4,15 @@ import webpack from "webpack";
 import "webpack-dev-server";
 import HtmlWebpackPlugin from "html-webpack-plugin";
 import MiniCssExtractPlugin from "mini-css-extract-plugin";
-import TerserPlugin from "terser-webpack-plugin";
 import { VueLoaderPlugin } from "vue-loader";
 
-const isProd: boolean = process.env.NODE_ENV === "production";
+import { babelRule, commonConfig, isProd } from "./webpack.common";
+
+const styleLoader = isProd ? MiniCssExtractPlugin.loader : "style-loader";
 
 const config: webpack.Configuration = {
-	mode: isProd ? "production" : "development",
+	...commonConfig,
 	target: isProd ? "electron-renderer" : "web",
-	devtool: "cheap-source-map",
 	entry: { app: path.join(__dirname, "../src/renderer/main.ts") },
 	output: {
 		path: path.join(__dirname, "../dist"),
@@ -30,10 +30,7 @@ const config: webpack.Configuration = {
 		extensions: [".ts", ".js", ".vue", ".json"],
 	},
 	optimization: {
-		minimize: isProd,
-		minimizer: [new TerserPlugin({
-			parallel: true,
-		})],
+		...commonConfig.optimization,
 		splitChunks: false,
 	},
 	module: {
@@ -50,25 +47,14 @@ const config: webpack.Configuration = {
 				},
 				exclude: /node_modules/,
 			},
-			{
-				test: /\.js$/,
-				use: "babel-loader",
-				exclude: /node_modules/,
-			},
+			babelRule,
 			{
 				test: /\.css$/,
-				use: [
-					isProd ? MiniCssExtractPlugin.loader : "style-loader",
-					"css-loader",
-				],
+				use: [styleLoader, "css-loader"],
 			},
 			{
 				test: /\.styl(us)?$/,
-				use: [
-					isProd ? MiniCssExtractPlugin.loader : "style-loader",
-					"css-loader",
-					"stylus-loader",
-				],
+				use: [styleLoader, "css-loader", "stylus-loader"],
 			},
 			{
 				test: /\.(png|jpe?g|gif|svg|ico|webp)$/,
