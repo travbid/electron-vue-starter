@@ -14,7 +14,6 @@ export default (
 ): webpack.Configuration & { devServer?: DevServerConfiguration } => {
 	const isProd = argv.mode === "production";
 	const commonConfig = createCommonConfig(isProd);
-	const styleLoader = isProd ? MiniCssExtractPlugin.loader : "style-loader";
 
 	return {
 		...commonConfig,
@@ -55,11 +54,10 @@ export default (
 				},
 				{
 					test: /\.css$/,
-					use: [styleLoader, "css-loader"],
-				},
-				{
-					test: /\.styl(us)?$/,
-					use: [styleLoader, "css-loader", "stylus-loader"],
+					use: [
+						isProd ? MiniCssExtractPlugin.loader : "style-loader",
+						"css-loader",
+					],
 				},
 				{
 					test: /\.(png|jpe?g|gif|svg|ico|webp)$/,
