@@ -1,48 +1,55 @@
 #include "add.hpp"
-#include <node.h>
+#include <node_api.h>
 
-using v8::FunctionCallbackInfo;
-using v8::Isolate;
-using v8::Local;
-using v8::NewStringType;
-using v8::Object;
-using v8::String;
-using v8::Value;
-
-void Method(const FunctionCallbackInfo<Value> &args) {
-	Isolate *isolate = args.GetIsolate();
-	args.GetReturnValue().Set(
-	    String::NewFromUtf8(isolate, "world", NewStringType::kNormal).ToLocalChecked());
-}
-
-void Add(const FunctionCallbackInfo<Value> &args) {
-	Isolate *isolate = args.GetIsolate();
-   Local<v8::Context> context = isolate->GetCurrentContext();
-
-	if (args.Length() < 2) {
-		v8::Isolate::GetCurrent()->ThrowException(
-		    v8::Exception::TypeError(String::NewFromUtf8(isolate, "Wrong number of arguments")
-                                   .ToLocalChecked()));
-		return;
+static napi_value Add(napi_env env, napi_callback_info info) {
+	size_t argc = 2;
+	napi_value args[2];
+	if (napi_get_cb_info(env, info, &argc, args, nullptr, nullptr) != napi_ok) {
+		return nullptr;
 	}
 
-	if (not args[0]->IsNumber() or not args[1]->IsNumber()) {
-		v8::Isolate::GetCurrent()->ThrowException(v8::Exception::TypeError(
-		    String::NewFromUtf8(isolate, "Wrong arguments. Arguments must both be numbers")
-          .ToLocalChecked()));
-        return;
+	if (argc < 2) {
+		napi_throw_type_error(env, nullptr, "Wrong number of arguments");
+		return nullptr;
 	}
 
-	double a = args[0]->NumberValue(context).FromJust();
-	double b = args[1]->NumberValue(context).FromJust();
+	napi_valuetype type0;
+	napi_valuetype type1;
+	if (napi_typeof(env, args[0], &type0) != napi_ok ||
+	    napi_typeof(env, args[1], &type1) != napi_ok) {
+		return nullptr;
+	}
 
-	int ires = add(a, b);
+	if (type0 != napi_number || type1 != napi_number) {
+		napi_throw_type_error(env, nullptr, "Wrong arguments. Arguments must both be numbers");
+		return nullptr;
+	}
 
-	v8::Local<v8::Number> vres = v8::Number::New(isolate, static_cast<double>(ires));
+	double a = 0;
+	double b = 0;
+	if (napi_get_value_double(env, args[0], &a) != napi_ok ||
+	    napi_get_value_double(env, args[1], &b) != napi_ok) {
+		return nullptr;
+	}
 
-	args.GetReturnValue().Set(vres);
+	int ires = add(static_cast<int>(a), static_cast<int>(b));
+
+	napi_value vres = nullptr;
+	if (napi_create_double(env, static_cast<double>(ires), &vres) != napi_ok) {
+		return nullptr;
+	}
+	return vres;
 }
 
-void Initialize(Local<Object> exports) { NODE_SET_METHOD(exports, "add", Add); }
+static napi_value Init(napi_env env, napi_value exports) {
+	napi_value fn = nullptr;
+	if (napi_create_function(env, "add", NAPI_AUTO_LENGTH, Add, nullptr, &fn) != napi_ok) {
+		return nullptr;
+	}
+	if (napi_set_named_property(env, exports, "add", fn) != napi_ok) {
+		return nullptr;
+	}
+	return exports;
+}
 
-NODE_MODULE(NODE_GYP_MODULE_NAME, Initialize)
+NAPI_MODULE(NODE_GYP_MODULE_NAME, Init)

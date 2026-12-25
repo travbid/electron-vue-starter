@@ -18,6 +18,7 @@
 		"lint": "eslint .",
 		"typecheck": "tsc --noEmit && tsc --noEmit --project configs/tsconfig.json",
 		"rebuild": "electron-rebuild -m ./src/main/native",
+		"compile-commands": "node-gyp configure --directory=./src/main/native -- -f compile_commands_json",
 		"postinstall": "electron-builder install-app-deps && npm run rebuild"
 	},
 	"build": {
