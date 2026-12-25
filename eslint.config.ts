@@ -1,19 +1,18 @@
+import { defineConfig, globalIgnores } from "eslint/config";
 import eslint from "@eslint/js";
 import tseslint from "typescript-eslint";
 import pluginVue from "eslint-plugin-vue";
 
-export default tseslint.config(
-	{
-		ignores: [
-			"dist/**",
-			"src/dist/**",
-			"release/**",
-			"playwright-report/**",
-			"test-results/**",
-			"src/main/native/bin/**",
-			"src/main/native/build/**",
-		],
-	},
+export default defineConfig([
+	globalIgnores([
+		"dist/**",
+		"src/dist/**",
+		"release/**",
+		"playwright-report/**",
+		"test-results/**",
+		"src/main/native/bin/**",
+		"src/main/native/build/**",
+	]),
 	eslint.configs.recommended,
 	...tseslint.configs.recommended,
 	...pluginVue.configs["flat/essential"],
@@ -91,4 +90,4 @@ export default tseslint.config(
 			"@typescript-eslint/no-require-imports": "off",
 		},
 	},
-);
+]);
