@@ -61,6 +61,12 @@ npm run lint
 npm run typecheck
 ```
 
+### Generate C++ `compile_commands.json` (for `clangd`)
+
+```bash
+npm run compile-commands
+```
+
 ## Configuration
 
 - Webpack: `configs/webpack.common.ts`, `configs/webpack.main.ts`, `configs/webpack.renderer.ts`
