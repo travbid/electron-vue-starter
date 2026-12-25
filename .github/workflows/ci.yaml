@@ -45,8 +45,6 @@ jobs:
         cache: npm
     - name: Build, test, and package
       run: |
-        rustc --version || echo "no rustc"
-        rustup --version
         node --version
         npm --version
         npm ci
@@ -65,10 +63,11 @@ jobs:
       with:
         node-version: 24
         cache: npm
-    - name: Lint
+    - name: Lint and typecheck
       run: |
         npm ci --ignore-scripts
         npm run lint
+        npm run typecheck
 
   test-unit:
     runs-on: ubuntu-latest

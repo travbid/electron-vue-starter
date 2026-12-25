@@ -1,4 +1,6 @@
-module.exports = {
+import type { Config } from "jest";
+
+const config: Config = {
 	testEnvironment: "jsdom",
 	testEnvironmentOptions: {
 		customExportConditions: ["node", "node-addons"],
@@ -13,3 +15,5 @@ module.exports = {
 		"^.+\\.tsx?$": ["ts-jest", { tsconfig: { esModuleInterop: true } }],
 	},
 };
+
+export default config;
