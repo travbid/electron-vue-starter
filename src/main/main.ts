@@ -5,7 +5,6 @@ import path from "path";
 import { app, BrowserWindow, ipcMain, session } from "electron";
 // import { autoUpdater } from "electron-updater";
 
-import sourceMapSupport from "source-map-support";
 import electronDebug from "electron-debug";
 import electronDevtoolsInstaller, { VUEJS_DEVTOOLS } from "electron-devtools-installer";
 
@@ -27,8 +26,7 @@ const isProd: boolean = process.env.NODE_ENV === "production";
 
 let mainWindow: BrowserWindow  | null = null;
 
-console.log("sourceMapSupport.install()");
-sourceMapSupport.install();
+process.setSourceMapsEnabled(true);
 
 if (!isProd || process.env.DEBUG_PROD === "true") {
 	console.log("electronDebug()");

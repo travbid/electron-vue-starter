@@ -1,15 +1,15 @@
-import webpack from "webpack";
-import TerserPlugin from "terser-webpack-plugin";
+import type webpack from "webpack";
 
-export const isProd: boolean = process.env.NODE_ENV === "production";
+export interface WebpackArgv {
+	mode?: webpack.Configuration["mode"];
+}
 
-export const commonConfig: Partial<webpack.Configuration> = {
-	mode: isProd ? "production" : "development",
-	devtool: "cheap-source-map",
-	optimization: {
-		minimize: isProd,
-		minimizer: [new TerserPlugin({
-			parallel: true,
-		})],
-	},
-};
+export function createCommonConfig(isProd: boolean): Partial<webpack.Configuration> {
+	return {
+		mode: isProd ? "production" : "development",
+		devtool: "cheap-source-map",
+		optimization: {
+			minimize: isProd,
+		},
+	};
+}
