@@ -6,7 +6,6 @@
     "jsx": "preserve",
     "isolatedModules": true,
     "moduleResolution": "bundler",
-    "rewriteRelativeImportExtensions": true,
     "experimentalDecorators": true,
     "sourceMap": true,
     "skipLibCheck": true,
@@ -32,7 +31,6 @@
   },
   "include": [
     "*.config.ts",
-    "configs/*.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
     "src/**/*.vue",
