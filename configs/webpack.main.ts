@@ -1,38 +1,23 @@
 import path from "path";
 
 import webpack from "webpack";
-import TerserPlugin from "terser-webpack-plugin";
 
-console.log("NODE_ENV:", process.env.NODE_ENV);
-const isProd: boolean = process.env.NODE_ENV === "production";
+import { babelRule, commonConfig } from "./webpack.common";
 
-const sharedConfig: Partial<webpack.Configuration> = {
-	mode: isProd ? "production" : "development",
-	devtool: "cheap-source-map",
+const mainShared: Partial<webpack.Configuration> = {
+	...commonConfig,
 	node: false,
 	resolve: {
-		extensions: [".js", ".json", ".node", ".ts"],
-	},
-	optimization: {
-		minimize: isProd,
-		minimizer: [new TerserPlugin({
-			parallel: true,
-		})],
+		extensions: [".ts", ".js", ".json", ".node"],
 	},
 	module: {
 		rules: [
 			{
 				test: /\.ts$/,
 				use: "ts-loader",
-				include: [path.resolve(__dirname, "../src/main")],
 				exclude: /node_modules/,
 			},
-			{
-				test: /\.js$/,
-				use: "babel-loader",
-				include: [path.resolve(__dirname, "../src/main")],
-				exclude: /node_modules/,
-			},
+			babelRule,
 			{
 				test: /\.node$/,
 				use: "node-loader",
@@ -43,7 +28,7 @@ const sharedConfig: Partial<webpack.Configuration> = {
 
 const configs: webpack.Configuration[] = [
 	{
-		...sharedConfig,
+		...mainShared,
 		target: "electron-main",
 		entry: { main: path.join(__dirname, "../src/main/main.ts") },
 		output: {
@@ -53,7 +38,7 @@ const configs: webpack.Configuration[] = [
 		},
 	},
 	{
-		...sharedConfig,
+		...mainShared,
 		target: "electron-preload",
 		entry: { preload: path.join(__dirname, "../src/main/preload.ts") },
 		output: {
