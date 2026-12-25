@@ -80,9 +80,15 @@ export default tseslint.config(
 		},
 	},
 	{
-		files: ["*.config.{js,mjs,cjs,ts}", "configs/**/*.ts"],
+		files: ["*.config.{js,mjs,cjs,ts}", "configs/**/*.{js,ts}"],
 		rules: {
 			"@typescript-eslint/naming-convention": "off",
+		},
+	},
+	{
+		files: ["configs/**/*.js"],
+		rules: {
+			"@typescript-eslint/no-require-imports": "off",
 		},
 	},
 );

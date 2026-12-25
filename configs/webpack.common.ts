@@ -13,9 +13,3 @@ export const commonConfig: Partial<webpack.Configuration> = {
 		})],
 	},
 };
-
-export const babelRule: webpack.RuleSetRule = {
-	test: /\.js$/,
-	use: "babel-loader",
-	exclude: /node_modules/,
-};
